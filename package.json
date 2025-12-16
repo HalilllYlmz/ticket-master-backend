@@ -7,8 +7,8 @@
     "start": "node dist/server.js",
     "build": "tsc",
     "dev": "nodemon -L server.ts",
-    "db:generate": "drizzle-kit generate:pg",
-    "db:push": "drizzle-kit push:pg"
+    "db:generate": "drizzle-kit generate",
+    "db:push": "drizzle-kit push"
   },
   "keywords": [],
   "author": "",

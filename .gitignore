@@ -76,3 +76,9 @@ pids/
 # package-lock.json
 # yarn.lock
 # pnpm-lock.yaml
+
+# =========================
+# Drizzle ORM
+# =========================
+drizzle/meta/
+drizzle/_meta/

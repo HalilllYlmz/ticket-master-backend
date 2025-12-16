@@ -4,7 +4,7 @@ services:
     image: postgres:15-alpine
     container_name: ticket_db
     ports:
-      - "5432:5432"
+      - "5440:5432"
     environment:
       POSTGRES_USER: admin
       POSTGRES_PASSWORD: rootpassword
@@ -21,7 +21,7 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - DATABASE_URL=postgres://admin:rootpassword@db:5432/ticket_app
+      - DATABASE_URL=postgres://admin:rootpassword@db:5440/ticket_app
       - NODE_ENV=development
       - PORT=3000
     volumes:
