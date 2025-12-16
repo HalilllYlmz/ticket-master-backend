@@ -1,6 +1,8 @@
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { Client } from 'pg';
 import dotenv from 'dotenv';
+import * as schema from "../db/schema";
+
 
 dotenv.config();
 
@@ -27,4 +29,6 @@ export const connectDB = async (retries = 5): Promise<void> => {
     process.exit(1);
 };
 
-export const db = drizzle(client);
+export const db = drizzle(client, {
+    schema
+});

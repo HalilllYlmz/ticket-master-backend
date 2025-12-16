@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import * as authService from "../services/auth.services";
+import * as authService from "../services/auth.service";
 import { z } from "zod";
 
 const registerSchema = z.object({

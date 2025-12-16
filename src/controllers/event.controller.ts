@@ -1,6 +1,6 @@
 import { Response } from "express";
 import { AuthRequest } from "../middlewares/auth.middleware";
-import * as eventService from "../services/event.services";
+import * as eventService from "../services/event.service";
 import { z } from "zod";
 
 const createEventSchema = z.object({
