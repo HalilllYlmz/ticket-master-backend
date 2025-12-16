@@ -1,4 +1,5 @@
 import { db } from "../config/db"
+import redis from "../config/redis"
 import { events, tickets } from "../db/schema"
 import { eq, sql } from "drizzle-orm"
 
@@ -23,6 +24,8 @@ export const buyTicket = async (userId: string, eventId: string) => {
             eventId: eventId,
             status: "SOLD",
         }).returning();
+
+        await redis.del("events:all");
 
         return newTicket[0];
     })

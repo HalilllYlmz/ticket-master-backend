@@ -5,6 +5,6 @@ import { authenticationToken } from "../middlewares/auth.middleware";
 const router = Router();
 
 router.post("/", authenticationToken, eventController.create);
-router.post("/", eventController.list);
+router.get("/", eventController.list);
 
 export default router;

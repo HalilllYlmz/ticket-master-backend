@@ -2,7 +2,7 @@ import express, { Application, Request, Response } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import authRoutes from "./routes/auth.routes";
-import eventRoutes from "./routes/event.rotues"
+import eventRoutes from "./routes/event.routes"
 import ticketRoutes from "./routes/ticket.routes"
 
 const app: Application = express();
