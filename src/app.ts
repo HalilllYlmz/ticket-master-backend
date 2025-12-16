@@ -2,6 +2,7 @@ import express, { Application, Request, Response } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import authRoutes from "./routes/auth.routes";
+import eventRoutes from "./routes/event.rotues"
 
 const app: Application = express();
 
@@ -16,5 +17,6 @@ app.get('/health', (req: Request, res: Response) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/events", eventRoutes);
 
 export default app;
