@@ -22,6 +22,22 @@ services:
       - "6379:6379"
     networks:
       - ticket_net
+    
+  # 🐰 RABBITMQ
+  mq:
+    image: rabbitmq:3-management-alpine # Yönetim paneli olan versiyon
+    container_name: ticket_mq
+    ports:
+      - "5672:5672"   # Uygulama bağlantısı
+      - "15672:15672" # Yönetim Paneli (Tarayıcıdan girmek için)
+    networks:
+      - ticket_net
+    # Sağlık kontrolü (App'in bunu beklemesi için)
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   # 🚀 Node.js Uygulaması
   app:

@@ -1,10 +1,11 @@
 import { db } from "../config/db"
+import { sentToQueue } from "../config/rabbitmq"
 import redis from "../config/redis"
 import { events, tickets } from "../db/schema"
 import { eq, sql } from "drizzle-orm"
 
 export const buyTicket = async (userId: string, eventId: string) => {
-    return await db.transaction(async (tx) => {
+    const result = await db.transaction(async (tx) => {
         const updateResult = await tx
             .update(events)
             .set({
@@ -29,6 +30,17 @@ export const buyTicket = async (userId: string, eventId: string) => {
 
         return newTicket[0];
     })
+
+    const emailPayload = {
+        type: "TICKET_CONFIRMATION",
+        userId: userId,
+        ticketId: result.id,
+        emailContent: "Biletiniz başarıyla alındı! İyi eğlenceler. 🎸"
+    };
+
+    sentToQueue("email_queue", emailPayload);
+
+    return result;
 }
 
 export const getUserTickets = async (userId: string) => {
