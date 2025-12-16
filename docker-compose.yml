@@ -21,9 +21,10 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - DATABASE_URL=postgres://admin:rootpassword@db:5440/ticket_app
+      - DATABASE_URL=postgres://admin:rootpassword@db:5432/ticket_app
       - NODE_ENV=development
       - PORT=3000
+      - JWT_SECRET=secret_key_1903
     volumes:
       - .:/app
       - /app/node_modules
