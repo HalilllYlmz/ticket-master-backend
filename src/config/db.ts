@@ -8,7 +8,7 @@ dotenv.config();
 
 const connectionString = process.env.DATABASE_URL || "postgres://admin:rootpassword@localhost:5432/ticket_app";
 
-const client = new Client({
+export const client = new Client({
     connectionString: connectionString,
 });
 

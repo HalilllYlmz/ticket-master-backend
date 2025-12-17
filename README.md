@@ -166,6 +166,84 @@ src/
 
 ---
 
+## 🧪 Testler (Auth API)
+
+Bu projede **Auth (Register / Login)** uç noktaları için entegrasyon testleri yazılmıştır. Testler, gerçek servis bağlantıları (PostgreSQL, Redis, RabbitMQ) ile çalışacak şekilde yapılandırılmıştır.
+
+### Kullanılan Teknolojiler
+
+* **Jest** – Test koşucusu
+* **Supertest** – HTTP endpoint testleri
+* **PostgreSQL (Drizzle ORM)** – Veritabanı
+* **Redis** – Cache / Token yönetimi
+* **RabbitMQ** – Event & mesajlaşma altyapısı
+
+---
+
+### Test Senaryoları
+
+Aşağıdaki senaryolar `Auth API` için kapsanmıştır:
+
+1. **POST /api/auth/register**
+
+   * Yeni kullanıcı başarıyla kayıt olur
+   * `201 Created` döner
+
+2. **POST /api/auth/login**
+
+   * Kayıtlı kullanıcı giriş yapabilir
+   * `200 OK` ve **JWT Token** döner
+
+3. **POST /api/auth/register (Duplicate Email)**
+
+   * Aynı email ile tekrar kayıt olunamaz
+   * `400 Bad Request` döner
+
+---
+
+### Test Akışı
+
+* Testler başlamadan önce:
+
+  * PostgreSQL bağlantısı kurulur
+  * RabbitMQ bağlantısı başlatılır
+
+* Testler bittikten sonra:
+
+  * Redis bağlantısı kapatılır
+  * PostgreSQL client kapatılır
+
+Bu sayede testler **gerçekçi bir production benzeri ortamda** çalıştırılır.
+
+---
+
+### Testleri Çalıştırma
+
+```bash
+npm run test
+```
+
+veya
+
+```bash
+npm run test:watch
+```
+
+---
+
+### Örnek Test Dosyası
+
+```ts
+POST /api/auth/register -> başarılı kayıt
+POST /api/auth/login    -> token döner
+Duplicate email         -> 400 hatası
+```
+
+> ⚠️ Not: Test ortamında kullanılan veritabanı **production DB olmamalıdır**. Ayrı bir `test` veritabanı kullanılması önerilir.
+
+---
+
+
 ## 📌 Gelecek Planları
 
 * Refresh Token & Token Rotation
