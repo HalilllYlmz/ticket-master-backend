@@ -1,6 +1,9 @@
 # 🎟️ Ticket Master Backend
 
-Bu proje, yüksek ölçeklenebilirlik, veri tutarlılığı ve performans odaklı geliştirilmiş bir **etkinlik bilet satış sistemi**dir. **Microservices** mimarisine geçişe hazır, modüler bir **Monolithic** yapı üzerine kurulmuştur.
+Ticket Master Backend, yüksek ölçeklenebilirlik, veri tutarlılığı ve performans odaklı geliştirilmiş bir **etkinlik bilet satış sistemi**dir.
+Proje; **Microservices** mimarisine geçişe hazır, modüler ve sürdürülebilir bir **Monolithic** yapı üzerine inşa edilmiştir.
+
+Bu repository, yalnızca çalışan bir API değil; **Enterprise-Grade Backend Architecture** prensipleri gözetilerek tasarlanmış, gerçek dünya ölçekli bir backend uygulamasıdır.
 
 ---
 
@@ -9,51 +12,74 @@ Bu proje, yüksek ölçeklenebilirlik, veri tutarlılığı ve performans odakl�
 ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge\&logo=typescript\&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge\&logo=node.js\&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge\&logo=postgresql\&logoColor=white)
-![Redis](https://img.shields.io/badge/redis-%23DD0031.svg?style=for-the-badge\&logo=redis\&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DD0031?style=for-the-badge\&logo=redis\&logoColor=white)
 ![RabbitMQ](https://img.shields.io/badge/RabbitMQ-FF6600?style=for-the-badge\&logo=rabbitmq\&logoColor=white)
-![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge\&logo=docker\&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-0db7ed?style=for-the-badge\&logo=docker\&logoColor=white)
+![Swagger](https://img.shields.io/badge/Swagger-OpenAPI-green?style=for-the-badge\&logo=swagger)
 
 ---
 
-## 🚀 Özellikler & Mimari
+## 🚀 Özellikler & Mimari Yaklaşım
 
-Bu proje sadece "çalışan kod" değil, **Kurumsal Yazılım Standartları (Enterprise Grade)** gözetilerek tasarlanmıştır.
+Bu proje, **ölçeklenebilirlik**, **güvenlik** ve **bakım kolaylığı** odaklı tasarlanmıştır.
 
-* **🛡️ Güvenlik & Auth**
-  JWT tabanlı kimlik doğrulama, `bcrypt` ile şifreleme ve Rol Tabanlı Erişim Kontrolü (**RBAC – Admin / User**).
+### 🛡️ Güvenlik & Kimlik Doğrulama
 
-* **⚛️ ACID Transactions**
-  Bilet satın alma işlemlerinde **Race Condition** ve **Overbooking (çifte satış)** problemlerini önlemek için **veritabanı transaction** ve **atomic update** kullanımı.
+* JWT tabanlı authentication
+* `bcrypt` ile güçlü parola hashleme
+* Rol tabanlı erişim kontrolü (**RBAC – Admin / User**)
+* Middleware bazlı route koruması
 
-* **⚡ Caching Stratejisi**
-  Redis ile okuma performansını %90+ artıran cache yapısı ve **cache invalidation** mekanizması.
+### ⚛️ ACID Transactions & Veri Tutarlılığı
 
-* **🐰 Asenkron Mimari**
-  E-posta gönderimi gibi yavaş işlemlerin API’yi bloklamaması için **RabbitMQ + Worker** yapısı (Event‑Driven Architecture).
+* Bilet satın alma işlemlerinde:
 
-* **✅ Veri Doğrulama**
-  `Zod` ile runtime validation ve uçtan uca tip güvenliği.
+  * **Race Condition** önleme
+  * **Overbooking (çifte satış)** engelleme
+* Veritabanı transaction’ları ve atomic update kullanımı
 
-* **🐳 Containerization**
-  Tüm servislerin (API, DB, Cache, MQ) **Docker Compose** ile tek komutla ayağa kaldırılması.
+### ⚡ Cache & Performans
+
+* Redis tabanlı cache katmanı
+* Okuma ağırlıklı endpoint’lerde yüksek performans
+* Cache invalidation stratejileri
+
+### 🐰 Asenkron & Event-Driven Mimari
+
+* RabbitMQ ile message-based iletişim
+* E-posta vb. yavaş işlemler worker’lara aktarılır
+* API hiçbir zaman bloklanmaz
+
+### ✅ Veri Doğrulama
+
+* `Zod` ile runtime validation
+* Request & response seviyesinde tip güvenliği
+* Hatalı veriler erken aşamada yakalanır
+
+### 🐳 Containerization
+
+* API, PostgreSQL, Redis ve RabbitMQ
+* Docker Compose ile tek komutla ayağa kalkar
 
 ---
 
 ## 🛠️ Teknoloji Yığını (Tech Stack)
 
-* **Dil:** TypeScript, Node.js (Express)
+* **Dil:** TypeScript
+* **Runtime:** Node.js (Express)
 * **Veritabanı:** PostgreSQL 15
-* **ORM:** Drizzle ORM (Type‑safe SQL)
+* **ORM:** Drizzle ORM (Type-Safe SQL)
 * **Cache:** Redis
 * **Message Broker:** RabbitMQ
 * **Validation:** Zod
+* **API Dokümantasyonu:** Swagger (OpenAPI 3.0)
 * **DevOps:** Docker & Docker Compose
 
 ---
 
 ## 🏗️ Proje Kurulumu
 
-Projeyi yerel ortamınızda çalıştırmak için **Docker** kurulu olması yeterlidir.
+Yerel ortamda projeyi çalıştırmak için yalnızca **Docker** kurulu olması yeterlidir.
 
 ### 1️⃣ Repoyu Klonlayın
 
@@ -62,23 +88,17 @@ git clone https://github.com/kullaniciadi/ticket-master-backend.git
 cd ticket-master-backend
 ```
 
-### 2️⃣ Çevresel Değişkenler
+### 2️⃣ Ortam Değişkenleri
 
-`.env.example` dosyasını `.env` olarak kopyalayın.
-Docker için tüm ayarlar hazırdır.
+```bash
+cp .env.example .env
+```
 
-### 3️⃣ Servisleri Başlatın (Sihirli Komut 🪄)
+### 3️⃣ Servisleri Başlatın
 
 ```bash
 docker-compose up -d --build
 ```
-
-Bu komut aşağıdaki servisleri ayağa kaldırır:
-
-* Node.js API
-* PostgreSQL
-* Redis
-* RabbitMQ
 
 ### 4️⃣ Veritabanı Şemasını Yükleyin
 
@@ -88,25 +108,36 @@ npm run db:push
 
 ---
 
-## 🔌 API Dokümantasyonu
+## 🔌 API Dokümantasyonu (Swagger)
 
-Servis varsayılan olarak **[http://localhost:3000](http://localhost:3000)** adresinde çalışır.
+API, **Swagger (OpenAPI 3.0)** ile dokümante edilmiştir.
 
-### 🔐 Auth
+👉 **[http://localhost:3000/api-docs](http://localhost:3000/api-docs)**
 
-* `POST /api/auth/register` – Yeni kullanıcı kaydı
-* `POST /api/auth/login` – Giriş yap ve JWT al
-* `GET /api/auth/profile` – Profil bilgisi (**Token gerekli**)
+### 🔐 JWT Kullanımı
 
-### 🎫 Events (Etkinlikler)
+1. `POST /api/auth/login` ile token alın
+2. Swagger UI → **Authorize 🔒**
+3. Sadece token’ı girin
+4. Korumalı endpoint’ler artık erişilebilir
 
-* `GET /api/events` – Tüm etkinlikleri listele (**Redis Cache destekli**)
-* `POST /api/events` – Yeni etkinlik oluştur (**Sadece Admin**)
+---
 
-### 🎟️ Tickets (Biletler)
+## 🔐 Auth
 
-* `POST /api/tickets/buy` – Bilet satın al (**Transaction & RabbitMQ destekli**)
-* `GET /api/tickets/my-tickets` – Satın aldığım biletler
+* `POST /api/auth/register` – Kullanıcı kaydı
+* `POST /api/auth/login` – JWT üretir
+* `GET /api/auth/profile` – Kullanıcı profili (**JWT gerekli**)
+
+## 🎫 Events
+
+* `GET /api/events` – Etkinlikleri listeler (**Redis cache**)
+* `POST /api/events` – Etkinlik oluştur (**Admin only**)
+
+## 🎟️ Tickets
+
+* `POST /api/tickets/buy` – Bilet satın al (**Transaction & MQ**)
+* `GET /api/tickets/my-tickets` – Kullanıcının biletleri
 
 ---
 
@@ -114,12 +145,37 @@ Servis varsayılan olarak **[http://localhost:3000](http://localhost:3000)** adr
 
 ```text
 src/
-├── config/         # DB, Redis, RabbitMQ bağlantı ayarları
-├── controllers/    # Request / Response yönetimi (validasyon burada)
-├── middlewares/    # Auth (JWT) ve diğer ara katmanlar
-├── routes/         # API rotaları ve endpoint tanımları
-├── services/       # İş mantığı (Business Logic) ve DB sorguları
-├── workers/        # RabbitMQ kuyruğunu dinleyen arka plan işçileri
-├── types/          # TypeScript tip tanımları ve interface’ler
-└── db/             # Drizzle ORM şema tanımları
+├── config/         # DB, Redis, RabbitMQ konfigürasyonları
+├── controllers/    # Request / Response yönetimi
+├── middlewares/    # JWT Auth, RBAC
+├── routes/         # API endpoint tanımları
+├── services/       # İş mantığı
+├── workers/        # RabbitMQ worker’ları
+├── types/          # Ortak TypeScript tipleri
+└── db/             # Drizzle ORM şemaları
 ```
+
+---
+
+## 🧠 Mimari Notlar
+
+* Controller → Service → DB katmanlı yapı
+* İş kuralları controller içinde yazılmaz
+* Stateless API tasarımı
+* Microservice’e geçiş için hazır bounded context’ler
+
+---
+
+## 📌 Gelecek Planları
+
+* Refresh Token & Token Rotation
+* Rate Limiting & Brute Force koruması
+* API Gateway
+* Microservices ayrımı
+* Observability (Prometheus & Grafana)
+
+---
+
+## 📄 Lisans
+
+MIT License
